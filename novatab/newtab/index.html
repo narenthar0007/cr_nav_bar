@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaTab</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-mesh" id="bg-mesh"></div>
+  <div class="bg-grain"></div>
+
+  <div class="page-layout">
+  <main class="dashboard">
+    <header class="hero">
+      <p class="greeting" id="greeting">Good morning</p>
+      <h1 class="clock" id="clock">00:00</h1>
+      <p class="date" id="date">Friday, June 5</p>
+      <div class="timezones" id="timezones">
+        <div class="tz-card">
+          <span class="tz-flag">🇮🇳</span>
+          <div class="tz-info">
+            <span class="tz-label">India</span>
+            <span class="tz-time" id="tz-india">00:00</span>
+          </div>
+          <span class="tz-abbr">IST</span>
+        </div>
+        <div class="tz-card">
+          <span class="tz-flag">🇦🇪</span>
+          <div class="tz-info">
+            <span class="tz-label">UAE</span>
+            <span class="tz-time" id="tz-uae">00:00</span>
+          </div>
+          <span class="tz-abbr">GST</span>
+        </div>
+      </div>
+    </header>
+
+    <form class="search" id="search-form" action="https://www.google.com/search" method="GET" target="_self">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" name="q" id="search-input" placeholder="Search the web..." autocomplete="off" />
+      <kbd class="search-hint">↵</kbd>
+    </form>
+
+    <section class="quick-links" id="quick-links"></section>
+
+    <div class="widgets">
+      <section class="widget focus-widget">
+        <div class="widget-header">
+          <h2>🎯 Today's Focus</h2>
+          <span class="widget-badge" id="task-count">0/3</span>
+        </div>
+        <ul class="task-list" id="task-list"></ul>
+        <form class="task-form" id="task-form">
+          <input type="text" id="task-input" placeholder="Add a focus task..." maxlength="80" />
+          <button type="submit" aria-label="Add task">+</button>
+        </form>
+      </section>
+
+      <section class="widget quote-widget">
+        <div class="widget-header">
+          <h2>💡 Daily Spark</h2>
+        </div>
+        <blockquote id="quote-text">"The secret of getting ahead is getting started."</blockquote>
+        <cite id="quote-author">— Mark Twain</cite>
+        <button class="quote-refresh" id="quote-refresh" aria-label="New quote">↻</button>
+      </section>
+
+      <section class="widget pomodoro-widget">
+        <div class="widget-header">
+          <h2>⏱ Focus Timer</h2>
+        </div>
+        <div class="pomodoro-display" id="pomodoro-display">25:00</div>
+        <div class="pomodoro-controls">
+          <button class="pomo-btn" id="pomo-start">Start</button>
+          <button class="pomo-btn secondary" id="pomo-reset">Reset</button>
+        </div>
+        <div class="pomodoro-modes">
+          <button class="pomo-mode active" data-minutes="25">Focus</button>
+          <button class="pomo-mode" data-minutes="5">Break</button>
+          <button class="pomo-mode" data-minutes="15">Long</button>
+        </div>
+      </section>
+
+      <section class="widget notes-widget">
+        <div class="widget-header">
+          <h2>📝 Quick Note</h2>
+        </div>
+        <textarea id="quick-note" placeholder="Jot something down..."></textarea>
+      </section>
+
+      <section class="widget practice-widget">
+        <div class="widget-header">
+          <h2>🧩 Logic Practice</h2>
+          <span class="widget-badge" id="practice-lang-badge">Python</span>
+        </div>
+        <pre class="practice-question" id="practice-question"></pre>
+        <div class="practice-options" id="practice-options"></div>
+        <div class="practice-feedback hidden" id="practice-feedback"></div>
+        <div class="practice-actions">
+          <button class="pomo-btn secondary" id="practice-reveal">Reveal</button>
+          <button class="pomo-btn" id="practice-next">Next →</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="news-sidebar">
+    <div class="news-header">
+      <h2>📰 Tech & AI Daily</h2>
+      <button class="news-refresh-btn" id="news-refresh" title="Refresh news">↻</button>
+    </div>
+    <div class="news-tabs">
+      <button class="news-tab active" data-category="all">All</button>
+      <button class="news-tab" data-category="ai">AI</button>
+      <button class="news-tab" data-category="coding">Code</button>
+    </div>
+    <div class="lang-filters" id="lang-filters">
+      <button class="lang-pill active" data-lang="all">All</button>
+      <button class="lang-pill" data-lang="python">Py</button>
+      <button class="lang-pill" data-lang="ruby">Ruby</button>
+      <button class="lang-pill" data-lang="javascript">JS</button>
+      <button class="lang-pill" data-lang="html">HTML</button>
+      <button class="lang-pill" data-lang="css">CSS</button>
+    </div>
+    <div class="news-list" id="news-list">
+      <div class="news-loading">Loading today's updates...</div>
+    </div>
+    <p class="news-footer">Sources: Dev.to · Hacker News</p>
+  </aside>
+  </div>
+
+  <button class="settings-btn" id="settings-btn" aria-label="Settings">⚙</button>
+
+  <dialog class="settings-modal" id="settings-modal">
+    <div class="modal-header">
+      <h2>Settings</h2>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <label>Your name</label>
+      <input type="text" id="setting-name" placeholder="Narenthar" />
+
+      <label>Quick links (one per line: Name | URL | emoji)</label>
+      <textarea id="setting-links" rows="6" placeholder="Gmail | https://mail.google.com | 📧"></textarea>
+
+      <label>Background theme</label>
+      <select id="setting-theme">
+        <option value="auto">Auto (time of day)</option>
+        <option value="dawn">Dawn</option>
+        <option value="day">Day</option>
+        <option value="dusk">Dusk</option>
+        <option value="night">Night</option>
+        <option value="aurora">Aurora</option>
+        <option value="ocean">Ocean</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-save" id="save-settings">Save</button>
+    </div>
+  </dialog>
+
+  <script src="practice-questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
